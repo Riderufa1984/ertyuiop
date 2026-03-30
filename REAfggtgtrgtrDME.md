@@ -73,9 +73,11 @@ classDiagram
         -double usedStorage
         -int timerMinutes
         +SecurityCamera(PowerMode, Room, String, int, double)
+        +record(double) void
+        +clearStorage() void
     }
 
-    class DeviceOfflineException {
+    class DeviceStateException {
         +getMessage() String
     }
 
@@ -104,7 +106,7 @@ classDiagram
     Controllable <|.. SmartLight
     Schedulable <|.. SmartLight
     Schedulable <|.. SecurityCamera
-    Device ..> DeviceOfflineException
+    Device ..> DeviceStateException
     Device ..> PowerOutOfRangeException
     Thermostat ..> SettingOutOfRangeException
     SmartLight ..> SettingOutOfRangeException
