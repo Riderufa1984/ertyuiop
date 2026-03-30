@@ -8,6 +8,111 @@ You are supposed to implement the following UML diagram in the next sections. Se
 - Three concrete classes instead of two
 - Five custom exceptions
 
+
+```mermaid
+classDiagram
+    class PowerMode {
+        <<enumeration>>
+        BATTERY
+        WIRED
+        HYBRID
+    }
+
+    class Room {
+        <<enumeration>>
+        KITCHEN
+        LIVING_ROOM
+        BEDROOM
+        GARAGE
+        -String description
+        -Room(String)
+    }
+
+    class Device {
+        <<abstract>>
+        +int MIN_POWER
+        +int MAX_POWER
+        -PowerMode powerMode
+        -Room room
+        -String name
+        -int powerLevel
+        -boolean isOnline
+        #Device(PowerMode, Room, String, int)
+        +turnOn() void
+        +turnOff() void
+        +getStatus() String*
+    }
+
+    class Controllable {
+        <<interface>>
+        +adjustSetting(String, int) void
+        +resetToDefault() void
+    }
+
+    class Schedulable {
+        <<interface>>
+        +setTimer(int) void
+        +cancelTimer() void
+    }
+
+    class Thermostat {
+        -double targetTemp
+        -double currentTemp
+        +Thermostat(PowerMode, Room, String, int, double)
+    }
+
+    class SmartLight {
+        -int brightness
+        -int maxBrightness
+        -int timerMinutes
+        +SmartLight(PowerMode, Room, String, int, int)
+    }
+
+    class SecurityCamera {
+        -double storageCapacity
+        -double usedStorage
+        -int timerMinutes
+        +SecurityCamera(PowerMode, Room, String, int, double)
+    }
+
+    class DeviceOfflineException {
+        +getMessage() String
+    }
+
+    class PowerOutOfRangeException {
+        +getMessage() String
+    }
+
+    class SettingOutOfRangeException {
+        +getMessage() String
+    }
+
+    class StorageFullException {
+        +getMessage() String
+    }
+
+    class TimerConflictException {
+        +getMessage() String
+    }
+
+    Device --> PowerMode
+    Device --> Room
+    Device <|-- Thermostat
+    Device <|-- SmartLight
+    Device <|-- SecurityCamera
+    Controllable <|.. Thermostat
+    Controllable <|.. SmartLight
+    Schedulable <|.. SmartLight
+    Schedulable <|.. SecurityCamera
+    Device ..> DeviceOfflineException
+    Device ..> PowerOutOfRangeException
+    Thermostat ..> SettingOutOfRangeException
+    SmartLight ..> SettingOutOfRangeException
+    SecurityCamera ..> StorageFullException
+    SmartLight ..> TimerConflictException
+    SecurityCamera ..> TimerConflictException
+
+```
 ## UML Diagram
 
 ```
